@@ -67,7 +67,7 @@ if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
 	add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
 fi
 
-export EDITOR="nvim"
+if (( $+commands[nvim] )); then export EDITOR="nvim"; else export EDITOR="vim"; fi
 
 if [ $TILIX_ID ] || [ $VTE_VERSION ]; then
         source /etc/profile.d/vte.sh
@@ -82,7 +82,7 @@ eval "$(zoxide init zsh)"
 
 
 # pnpm
-export PNPM_HOME="/home/palpinter/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
