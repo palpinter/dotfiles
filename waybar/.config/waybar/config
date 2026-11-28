@@ -3,11 +3,27 @@
     "position": "top",
     "height": 30,
     "spacing": 4,
-
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
-    "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "temperature"],
-
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "idle_inhibitor",
+        "custom/tailscale",
+        "bluetooth",
+        "pulseaudio",
+        "network",
+        "power-profiles-daemon",
+        "cpu",
+        "memory",
+        "temperature",
+        "custom/notification",
+        "custom/power"
+    ],
     "hyprland/workspaces": {
         "format": "{id}",
         "on-click": "activate",
@@ -26,13 +42,11 @@
             "10": []
         }
     },
-
     "hyprland/window": {
         "format": "{}",
         "max-length": 50,
         "separate-outputs": true
     },
-
     "clock": {
         "format": "{:%Y-%m-%d  %H:%M}",
         "format-alt": "{:%A, %B %d, %Y (%R)}",
@@ -57,12 +71,10 @@
             "on-scroll-down": "shift_down"
         }
     },
-
     "tray": {
         "icon-size": 16,
         "spacing": 10
     },
-
     "pulseaudio": {
         "format": "{icon} {volume}%",
         "format-muted": " muted",
@@ -73,11 +85,15 @@
             "phone": "",
             "portable": "",
             "car": "",
-            "default": ["", "", ""]
+            "default": [
+                "",
+                "",
+                ""
+            ]
         },
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
     },
-
     "network": {
         "format-wifi": " {essid} ({signalStrength}%)",
         "format-ethernet": " {ipaddr}/{cidr}",
@@ -87,23 +103,82 @@
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
         "on-click": "nm-connection-editor"
     },
-
     "cpu": {
         "format": " {usage}%",
         "tooltip": true,
         "interval": 2
     },
-
     "memory": {
         "format": " {percentage}%",
         "tooltip-format": "{used:0.1f}G / {total:0.1f}G used"
     },
-
     "temperature": {
         "thermal-zone": 2,
         "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
         "critical-threshold": 80,
         "format": "{icon} {temperatureC}°C",
-        "format-icons": ["", "", ""]
+        "format-icons": [
+            "",
+            "",
+            ""
+        ]
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        },
+        "tooltip-format-activated": "Képernyőzár tiltva",
+        "tooltip-format-deactivated": "Képernyőzár engedélyezve"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "format-connected": " {num_connections}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Energiaprofil: {profile}",
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "custom/tailscale": {
+        "exec": "tailscale status --json 2>/dev/null | jq -c '{text: (if .BackendState == \"Running\" then \"󰖂\" else \"󰖂 off\" end), class: (.BackendState|ascii_downcase), tooltip: (\"Tailscale: \" + .BackendState + \"\\n\" + (.Self.TailscaleIPs[0] // \"\"))}'",
+        "return-type": "json",
+        "interval": 15,
+        "on-click": "tailscale status | head -20 | xargs -0 notify-send Tailscale"
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "wlogout --protocol layer-shell"
     }
 }

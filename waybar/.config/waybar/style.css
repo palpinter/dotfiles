@@ -161,3 +161,39 @@ tooltip {
 tooltip label {
     color: #ECEFF4;
 }
+
+/* Modules added for the GNOME parity setup */
+#idle_inhibitor,
+#bluetooth,
+#power-profiles-daemon,
+#custom-tailscale,
+#custom-notification,
+#custom-power {
+    padding: 0 10px;
+    margin: 0 2px;
+    color: #ECEFF4;
+    background-color: #3B4252;
+    border-radius: 4px;
+}
+
+#idle_inhibitor.activated {
+    color: #EBCB8B;
+}
+
+#bluetooth.connected {
+    color: #88C0D0;
+}
+
+#custom-tailscale.running {
+    color: #A3BE8C;
+}
+
+#custom-tailscale.stopped,
+#custom-tailscale.needslogin {
+    color: #BF616A;
+}
+
+#custom-power {
+    color: #BF616A;
+    margin-right: 6px;
+}
