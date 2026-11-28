@@ -11,3 +11,6 @@ for i = 1, 10 do
         default   = (i == 1 or i == 5),
     })
 end
+
+-- DP-3 is the primary monitor in GNOME; start with the cursor and focus there
+hl.config({ cursor = { default_monitor = "DP-3" } })
