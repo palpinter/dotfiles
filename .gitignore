@@ -1,0 +1,2 @@
+# host-specific link, created per machine: ln -sf monitors-$(hostname).conf monitors.conf
+hyprland/.config/hypr/monitors.conf

@@ -1,0 +1,163 @@
+/* Nord Theme for Waybar */
+
+/* Nord Color Palette:
+ * Polar Night: #2E3440, #3B4252, #434C5E, #4C566A
+ * Snow Storm: #D8DEE9, #E5E9F0, #ECEFF4
+ * Frost: #8FBCBB, #88C0D0, #81A1C1, #5E81AC
+ * Aurora: #BF616A, #D08770, #EBCB8B, #A3BE8C, #B48EAD
+ */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Hack Nerd Font Mono", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #2E3440;
+    color: #ECEFF4;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Workspaces */
+#workspaces {
+    margin: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #D8DEE9;
+    background-color: transparent;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button:hover {
+    background-color: #3B4252;
+    border-bottom: 3px solid #4C566A;
+}
+
+#workspaces button.active {
+    color: #88C0D0;
+    background-color: #3B4252;
+    border-bottom: 3px solid #88C0D0;
+}
+
+#workspaces button.urgent {
+    color: #BF616A;
+    background-color: #3B4252;
+    border-bottom: 3px solid #BF616A;
+}
+
+/* Window title */
+#window {
+    margin: 0 8px;
+    padding: 0 8px;
+    color: #ECEFF4;
+    font-weight: 600;
+}
+
+/* Clock */
+#clock {
+    padding: 0 12px;
+    color: #88C0D0;
+    font-weight: bold;
+}
+
+/* System tray */
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #BF616A;
+}
+
+/* Modules on the right */
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature {
+    padding: 0 10px;
+    margin: 0 2px;
+    color: #ECEFF4;
+    background-color: #3B4252;
+    border-radius: 4px;
+}
+
+/* PulseAudio */
+#pulseaudio {
+    color: #88C0D0;
+}
+
+#pulseaudio.muted {
+    color: #BF616A;
+}
+
+/* Network */
+#network {
+    color: #A3BE8C;
+}
+
+#network.disconnected {
+    color: #BF616A;
+}
+
+/* CPU */
+#cpu {
+    color: #81A1C1;
+}
+
+#cpu.warning {
+    color: #EBCB8B;
+}
+
+#cpu.critical {
+    color: #BF616A;
+}
+
+/* Memory */
+#memory {
+    color: #B48EAD;
+}
+
+#memory.warning {
+    color: #EBCB8B;
+}
+
+#memory.critical {
+    color: #BF616A;
+}
+
+/* Temperature */
+#temperature {
+    color: #8FBCBB;
+}
+
+#temperature.critical {
+    color: #BF616A;
+}
+
+/* Tooltip */
+tooltip {
+    background-color: #3B4252;
+    border: 2px solid #5E81AC;
+    border-radius: 8px;
+    color: #ECEFF4;
+}
+
+tooltip label {
+    color: #ECEFF4;
+}

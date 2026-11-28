@@ -1,0 +1,30 @@
+################
+### MONITORS ###
+################
+# Host: DESKTOP2 (2 monitors - desktop)
+# RENAME THIS FILE: mv monitors-DESKTOP2.conf.template monitors-$(hostname).conf
+
+# See https://wiki.hypr.land/Configuring/Monitors/
+# Run 'hyprctl monitors' to get your monitor names and positions
+
+# Left monitor (4 workspaces: 1-4)
+# Replace MONITOR-NAME-LEFT with actual monitor name (e.g., HDMI-A-1, DP-1)
+monitor = MONITOR-NAME-LEFT, preferred, 0x0, 1
+
+# Right monitor (6 workspaces: 5-10)
+# Replace MONITOR-NAME-RIGHT with actual monitor name (e.g., HDMI-A-2, DP-2)
+# Adjust position (1920x0) based on left monitor resolution
+monitor = MONITOR-NAME-RIGHT, preferred, 1920x0, 1
+
+# Workspace to monitor assignments
+workspace = 1, monitor:MONITOR-NAME-LEFT, default:true
+workspace = 2, monitor:MONITOR-NAME-LEFT
+workspace = 3, monitor:MONITOR-NAME-LEFT
+workspace = 4, monitor:MONITOR-NAME-LEFT
+
+workspace = 5, monitor:MONITOR-NAME-RIGHT, default:true
+workspace = 6, monitor:MONITOR-NAME-RIGHT
+workspace = 7, monitor:MONITOR-NAME-RIGHT
+workspace = 8, monitor:MONITOR-NAME-RIGHT
+workspace = 9, monitor:MONITOR-NAME-RIGHT
+workspace = 10, monitor:MONITOR-NAME-RIGHT

@@ -1,0 +1,38 @@
+################
+### MONITORS ###
+################
+# Host: LAPTOP (laptop with optional HDMI external)
+# RENAME THIS FILE: mv monitors-LAPTOP.conf.template monitors-$(hostname).conf
+
+# See https://wiki.hypr.land/Configuring/Monitors/
+# Run 'hyprctl monitors' to get your monitor names
+
+# Built-in laptop display (6 workspaces: 5-10)
+# Usually named eDP-1 or eDP-2
+monitor = eDP-1, preferred, 0x0, 1
+
+# External HDMI monitor (4 workspaces: 1-4)
+# Usually named HDMI-A-1 or HDMI-A-2
+# Position to the left of laptop screen
+# Use 'auto' if you want Hyprland to auto-position, or specify exact position
+monitor = HDMI-A-1, preferred, -1920x0, 1
+# Note: -1920x0 places external monitor to the LEFT of laptop screen
+# If external is not connected, this will be ignored
+
+# Workspace assignments for built-in display
+workspace = 5, monitor:eDP-1, default:true
+workspace = 6, monitor:eDP-1
+workspace = 7, monitor:eDP-1
+workspace = 8, monitor:eDP-1
+workspace = 9, monitor:eDP-1
+workspace = 10, monitor:eDP-1
+
+# Workspace assignments for external HDMI (when connected)
+workspace = 1, monitor:HDMI-A-1, default:true
+workspace = 2, monitor:HDMI-A-1
+workspace = 3, monitor:HDMI-A-1
+workspace = 4, monitor:HDMI-A-1
+
+# When only laptop screen is active (no HDMI), use 6 workspaces (1-6)
+# You may need to manually adjust this when external is disconnected
+# Alternative: use 'wlr-randr' or 'hyprctl monitors' to check and adjust
