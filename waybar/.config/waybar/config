@@ -68,8 +68,8 @@
         "separate-outputs": true
     },
     "clock": {
-        "format": "{:%Y-%m-%d  %H:%M}",
-        "format-alt": "{:%A, %B %d, %Y (%R)}",
+        "format": "{:%Y. %m. %d.  %H:%M}",
+        "format-alt": "{:%Y. %B %d., %A  %H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode": "year",
@@ -80,7 +80,7 @@
             "format": {
                 "months": "<span color='#88C0D0'><b>{}</b></span>",
                 "days": "<span color='#ECEFF4'><b>{}</b></span>",
-                "weeks": "<span color='#8FBCBB'><b>W{}</b></span>",
+                "weeks": "<span color='#8FBCBB'><b>{}.</b></span>",
                 "weekdays": "<span color='#81A1C1'><b>{}</b></span>",
                 "today": "<span color='#BF616A'><b><u>{}</u></b></span>"
             }
@@ -89,7 +89,8 @@
             "on-click-right": "mode",
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
-        }
+        },
+        "locale": "hu_HU.UTF-8"
     },
     "tray": {
         "icon-size": 16,
