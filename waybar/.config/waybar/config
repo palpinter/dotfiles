@@ -92,18 +92,18 @@
     },
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-muted": " muted",
+        "format-muted": "󰝟 némítva",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
+            "headphone": "",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "",
+            "portable": "",
+            "car": "",
             "default": [
-                "",
-                "",
-                ""
+                "",
+                "",
+                ""
             ]
         },
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -112,8 +112,8 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
+            "activated": "",
+            "deactivated": ""
         },
         "tooltip-format-activated": "Képernyőzár tiltva",
         "tooltip-format-deactivated": "Képernyőzár engedélyezve"
@@ -122,24 +122,24 @@
         "format": "{icon}",
         "tooltip-format": "Energiaprofil: {profile}",
         "format-icons": {
-            "default": "",
-            "performance": "",
-            "balanced": "",
-            "power-saver": ""
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
         }
     },
     "custom/notification": {
         "tooltip": false,
         "format": "{icon}",
         "format-icons": {
-            "notification": "<span foreground='#BF616A'><sup></sup></span>",
-            "none": "",
-            "dnd-notification": "<span foreground='#BF616A'><sup></sup></span>",
-            "dnd-none": "",
-            "inhibited-notification": "",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "",
-            "dnd-inhibited-none": ""
+            "notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='#BF616A'><sup></sup></span>",
+            "dnd-inhibited-none": ""
         },
         "return-type": "json",
         "exec": "swaync-client -swb",
@@ -148,7 +148,7 @@
         "escape": true
     },
     "custom/power": {
-        "format": "",
+        "format": "",
         "tooltip": false,
         "on-click": "wlogout --protocol layer-shell"
     }
