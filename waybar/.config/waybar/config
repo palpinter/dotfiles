@@ -13,13 +13,8 @@
     "modules-right": [
         "tray",
         "idle_inhibitor",
-        "custom/tailscale",
-        "bluetooth",
         "pulseaudio",
-        "network",
         "power-profiles-daemon",
-        "cpu",
-        "memory",
         "temperature",
         "custom/notification",
         "custom/power"
@@ -115,24 +110,6 @@
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "pavucontrol"
     },
-    "network": {
-        "format-wifi": " {essid} ({signalStrength}%)",
-        "format-ethernet": " {ipaddr}/{cidr}",
-        "format-disconnected": "⚠ Disconnected",
-        "tooltip-format": "{ifname} via {gwaddr}",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
-        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
-        "on-click": "nm-connection-editor"
-    },
-    "cpu": {
-        "format": " {usage}%",
-        "tooltip": true,
-        "interval": 2
-    },
-    "memory": {
-        "format": " {percentage}%",
-        "tooltip-format": "{used:0.1f}G / {total:0.1f}G used"
-    },
     "temperature": {
         "thermal-zone": 2,
         "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
@@ -153,15 +130,6 @@
         "tooltip-format-activated": "Képernyőzár tiltva",
         "tooltip-format-deactivated": "Képernyőzár engedélyezve"
     },
-    "bluetooth": {
-        "format": "",
-        "format-disabled": "",
-        "format-off": "",
-        "format-connected": " {num_connections}",
-        "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "blueman-manager"
-    },
     "power-profiles-daemon": {
         "format": "{icon}",
         "tooltip-format": "Energiaprofil: {profile}",
@@ -171,12 +139,6 @@
             "balanced": "",
             "power-saver": ""
         }
-    },
-    "custom/tailscale": {
-        "exec": "tailscale status --json 2>/dev/null | jq -c '{text: (if .BackendState == \"Running\" then \"󰖂\" else \"󰖂 off\" end), class: (.BackendState|ascii_downcase), tooltip: (\"Tailscale: \" + .BackendState + \"\\n\" + (.Self.TailscaleIPs[0] // \"\"))}'",
-        "return-type": "json",
-        "interval": 15,
-        "on-click": "tailscale status | head -20 | xargs -0 notify-send Tailscale"
     },
     "custom/notification": {
         "tooltip": false,

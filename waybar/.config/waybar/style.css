@@ -86,9 +86,6 @@ window#waybar.hidden {
 
 /* Modules on the right */
 #pulseaudio,
-#network,
-#cpu,
-#memory,
 #temperature {
     padding: 0 10px;
     margin: 0 2px;
@@ -103,41 +100,6 @@ window#waybar.hidden {
 }
 
 #pulseaudio.muted {
-    color: #BF616A;
-}
-
-/* Network */
-#network {
-    color: #A3BE8C;
-}
-
-#network.disconnected {
-    color: #BF616A;
-}
-
-/* CPU */
-#cpu {
-    color: #81A1C1;
-}
-
-#cpu.warning {
-    color: #EBCB8B;
-}
-
-#cpu.critical {
-    color: #BF616A;
-}
-
-/* Memory */
-#memory {
-    color: #B48EAD;
-}
-
-#memory.warning {
-    color: #EBCB8B;
-}
-
-#memory.critical {
     color: #BF616A;
 }
 
@@ -164,9 +126,7 @@ tooltip label {
 
 /* Modules added for the GNOME parity setup */
 #idle_inhibitor,
-#bluetooth,
 #power-profiles-daemon,
-#custom-tailscale,
 #custom-notification,
 #custom-power {
     padding: 0 10px;
@@ -178,19 +138,6 @@ tooltip label {
 
 #idle_inhibitor.activated {
     color: #EBCB8B;
-}
-
-#bluetooth.connected {
-    color: #88C0D0;
-}
-
-#custom-tailscale.running {
-    color: #A3BE8C;
-}
-
-#custom-tailscale.stopped,
-#custom-tailscale.needslogin {
-    color: #BF616A;
 }
 
 #custom-power {
