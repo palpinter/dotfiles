@@ -85,8 +85,7 @@ window#waybar.hidden {
 }
 
 /* Modules on the right */
-#pulseaudio,
-#temperature {
+#pulseaudio {
     padding: 0 10px;
     margin: 0 2px;
     color: #ECEFF4;
@@ -100,15 +99,6 @@ window#waybar.hidden {
 }
 
 #pulseaudio.muted {
-    color: #BF616A;
-}
-
-/* Temperature */
-#temperature {
-    color: #8FBCBB;
-}
-
-#temperature.critical {
     color: #BF616A;
 }
 
