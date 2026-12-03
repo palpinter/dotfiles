@@ -5,18 +5,19 @@
 --
 -- Modules (require() resolves relative to this directory):
 --   programs   shared program names
---   hosts/<hostname>   monitors and workspace placement for this machine
+--   host       this machine's hostname
 --   look, input, autostart, keybinds, rules
+--   hosts/<hostname>   monitors, workspace placement and overrides for this machine;
+--                      loaded last so its hl.config() values win over the shared ones
+--   hosts/<hostname>-<file>   replaces a shared daemon config (see autostart.lua)
 
-local function hostname()
-    local f = io.open("/etc/hostname")
-    if not f then return "unknown" end
-    local name = f:read("*l") or "unknown"
-    f:close()
-    return name
-end
+require("look")
+require("input")
+require("autostart")
+require("keybinds")
+require("rules")
 
-local host = hostname()
+local host = require("host")
 local ok, err = pcall(require, "hosts." .. host)
 if not ok then
     -- Unknown machine: let Hyprland pick sane defaults, but say so
@@ -26,9 +27,3 @@ if not ok then
     end)
     if not tostring(err):find("not found") then error(err) end
 end
-
-require("look")
-require("input")
-require("autostart")
-require("keybinds")
-require("rules")

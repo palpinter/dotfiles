@@ -25,34 +25,44 @@
         "active-only": false,
         "persistent-workspaces": {
             "1": [
-                "HDMI-A-2"
+                "HDMI-A-2",
+                "DP-2"
             ],
             "2": [
-                "HDMI-A-2"
+                "HDMI-A-2",
+                "DP-2"
             ],
             "3": [
-                "HDMI-A-2"
+                "HDMI-A-2",
+                "DP-2"
             ],
             "4": [
-                "HDMI-A-2"
+                "HDMI-A-2",
+                "DP-2"
             ],
             "5": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ],
             "6": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ],
             "7": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ],
             "8": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ],
             "9": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ],
             "10": [
-                "DP-3"
+                "DP-3",
+                "DP-1"
             ]
         }
     },
